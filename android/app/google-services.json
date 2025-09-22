@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "987892326882",
+    "project_id": "pushnotification-3ee53",
+    "storage_bucket": "pushnotification-3ee53.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987892326882:android:11a254eec1665e6a2ed9bb",
+        "android_client_info": {
+          "package_name": "com.example.project_dio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0017LQSqqLEKgtKlQgrs9Aoxv_zpObr4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,13 @@
+{
+  "message": {
+    "token": "fTTGwjo-STWNsO2jTj9NkW:APA91bH1cxxg7xFk93Cy-I8FklCNJROHF9BYfD8XDVbZHgty2YhIhSEDAe18OhgHQeX3Q4mfvU6U-B7j3yRx0EkGOuuWnzbsCGFyhy13lt0o7NlQhpmCarE",
+    "notification": {
+      "title": "Hello 👋",
+      "body": "This is a test notification from Firebase CLI"
+    },
+    "data": {
+      "screen": "home",
+      "userId": "123"
+    }
+  }
+}

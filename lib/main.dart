@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:firebase_core/firebase_core.dart';
+
 import 'controllers/user_controller.dart';
 import 'views/user_list_view.dart';
-import 'views/paymentview.dart'; // 👈 Create this screen
+import 'views/paymentview.dart';
+import 'views/notification_view.dart';
+import 'services/local_notification_service.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+
+  // Initialize local notifications
+  LocalNotificationService.initialize();
+
   runApp(
     MultiProvider(
       providers: [
@@ -23,7 +33,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Users MVC App',
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: const MainPage(), // 👈 New main page with bottom nav
+      home: const MainPage(),
     );
   }
 }
@@ -39,8 +49,10 @@ class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = const [
-    UserListView(),  // Your existing page
-    PaymentView(),   // Razorpay screen
+    UserListView(),
+    PaymentView(),
+    NotificationView(limit: 50, title: "Price Alert"),  // Tab 3
+    NotificationView(limit: 100, title: "Special Alert"), // Tab 4 (reusable)
   ];
 
   void _onItemTapped(int index) {
@@ -57,14 +69,10 @@ class _MainPageState extends State<MainPage> {
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: "Users",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.payment),
-            label: "Pay",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: "Users"),
+          BottomNavigationBarItem(icon: Icon(Icons.payment), label: "Pay"),
+          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: "Notify1"),
+          BottomNavigationBarItem(icon: Icon(Icons.notifications_active), label: "Notify2"),
         ],
       ),
     );
